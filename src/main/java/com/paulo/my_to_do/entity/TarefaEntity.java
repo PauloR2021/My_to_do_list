@@ -1,6 +1,5 @@
 package com.paulo.my_to_do.entity;
 
-import com.ethlo.time.DateTime;
 import com.paulo.my_to_do.enums.EnumStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -12,7 +11,7 @@ import java.time.LocalDate;
 @Entity
 @Table(name = "todo_tb")
 @Getter @Setter
-public class TodoEntity {
+public class TarefaEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
