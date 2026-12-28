@@ -4,9 +4,25 @@ build/
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**/build/
 !**/src/test/**/build/
-### REJEITANDO OS ENV ###
+
+
+# Variáveis de ambiente
 .env
-.env.example
+.env.*
+!.env.example
+
+# IntelliJ
+.idea/
+*.iml
+
+
+# Java
+target/
+
+# Angular
+node_modules/
+dist/
+.angular/
 
 ### STS ###
 .apt_generated
