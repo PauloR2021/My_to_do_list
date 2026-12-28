@@ -1,4 +1,4 @@
-package co.paulo.my_to_do;
+package com.paulo.my_to_do;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
