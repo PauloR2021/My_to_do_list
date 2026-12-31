@@ -1,0 +1,719 @@
+
+/* ==========================================================================
+   0. CONFIGURAÇÕES GLOBAIS
+========================================================================== */
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  background: linear-gradient(135deg, #0079bf 0%, #005a8d 100%);
+  color: #172b4d;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+
+/* ==========================================================================
+   1. HEADER
+========================================================================== */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+
+  padding: 14px 28px;
+
+  background-color: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(6px);
+
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  font-size: 1.5rem;
+}
+
+.header-brand h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.btn-add-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 8px 16px;
+
+  background-color: #ffffff;
+  color: #0079bf;
+
+  border: none;
+  border-radius: 6px;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: background-color 0.2s ease,
+              transform 0.1s ease;
+}
+
+.btn-add-main:hover {
+  background-color: #e4f0f6;
+}
+
+.btn-add-main:active {
+  transform: scale(0.97);
+}
+
+.plus-icon {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+
+/* ==========================================================================
+   2. MAIN - QUADRO KANBAN
+========================================================================== */
+
+.main-board {
+  flex: 1;
+  width: 100%;
+
+  padding: 30px 24px;
+
+  overflow-x: auto;
+}
+
+/* Tratando erros */
+.empty-message,
+.loading-message {
+  color: #6b778c;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 16px;
+}
+
+.error-message {
+  color: #ffffff;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Container das três colunas */
+
+.board-columns {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 24px;
+
+  width: 100%;
+  max-width: 1160px;
+
+  min-height: calc(100vh - 175px);
+
+  margin: 0 auto;
+}
+
+/* Colunas: Pendente, Em andamento e Concluída */
+
+.column {
+  flex: 1 1 0;
+
+  width: 100%;
+  min-width: 0;
+  max-width: 360px;
+
+  min-height: 350px;
+  max-height: calc(100vh - 160px);
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 12px;
+
+  background-color: #ebecf0;
+  border-radius: 10px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+  transition: background-color 0.2s ease,
+              outline 0.2s ease;
+}
+
+/* Destaque ao arrastar um card sobre a coluna */
+
+.column.drag-over {
+  background-color: #d8e6f3;
+  outline: 2px dashed #0079bf;
+}
+
+
+/* ==========================================================================
+   3. CABEÇALHO DAS COLUNAS
+========================================================================== */
+
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+
+  padding: 4px 6px 12px;
+}
+
+.column-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.column-title h2 {
+  margin: 0;
+
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #172b4d;
+  letter-spacing: 0.4px;
+}
+
+/* Indicadores de status */
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+}
+
+.dot-pendente {
+  background-color: #ff9f1a;
+}
+
+.dot-andamento {
+  background-color: #0079bf;
+}
+
+.dot-concluida {
+  background-color: #61bd4f;
+}
+
+/* Contador de tarefas */
+
+.card-count {
+  background-color: #dfe1e6;
+  color: #42526e;
+
+  font-size: 0.78rem;
+  font-weight: 700;
+
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+/* Botão de adicionar tarefa na coluna */
+
+.btn-add-column {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+
+  flex-shrink: 0;
+
+  border: none;
+  border-radius: 6px;
+
+  background-color: transparent;
+  color: #42526e;
+
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition: background-color 0.2s ease,
+              color 0.2s ease;
+}
+
+.btn-add-column:hover {
+  background-color: #dadbe2;
+  color: #172b4d;
+}
+
+
+/* ==========================================================================
+   4. LISTA DE CARDS
+========================================================================== */
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  flex: 1;
+  min-height: 60px;
+
+  padding: 8px 4px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Personalização da barra de rolagem */
+
+.card-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.card-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.card-list::-webkit-scrollbar-thumb {
+  background-color: #c1c7d0;
+  border-radius: 10px;
+}
+
+.card-list::-webkit-scrollbar-thumb:hover {
+  background-color: #8993a4;
+}
+
+
+/* ==========================================================================
+   5. CARDS DE TAREFAS
+========================================================================== */
+
+.task-card {
+  width: 100%;
+  max-width: 320px;
+
+  flex-shrink: 0;
+
+  padding: 12px;
+
+  background-color: #ffffff;
+  border-radius: 8px;
+
+  box-shadow: 0 1px 3px rgba(9, 30, 66, 0.2);
+
+  border-left: 4px solid transparent;
+
+  cursor: grab;
+
+  transition: transform 0.15s ease,
+              box-shadow 0.15s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(9, 30, 66, 0.22);
+}
+
+.task-card:active {
+  cursor: grabbing;
+}
+
+/* Cor lateral conforme o status */
+
+.column[data-status="PENDENTE"] .task-card {
+  border-left-color: #ff9f1a;
+}
+
+.column[data-status="EM_ANDAMENTO"] .task-card {
+  border-left-color: #0079bf;
+}
+
+.column[data-status="CONCLUIDA"] .task-card {
+  border-left-color: #61bd4f;
+}
+
+
+/* ==========================================================================
+   6. CONTEÚDO DOS CARDS
+========================================================================== */
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.card-title {
+  margin: 0;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #172b4d;
+
+  overflow-wrap: anywhere;
+}
+
+.card-desc {
+  margin-top: 6px;
+
+  font-size: 0.84rem;
+  color: #5e6c84;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+/* Botão de excluir */
+
+.btn-delete-card {
+  flex-shrink: 0;
+
+  padding: 2px 4px;
+
+  background: none;
+  border: none;
+  border-radius: 4px;
+
+  color: #8993a4;
+  font-size: 1.1rem;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition: background-color 0.2s ease,
+              color 0.2s ease;
+}
+
+.btn-delete-card:hover {
+  background-color: #ffebe6;
+  color: #de350b;
+}
+
+
+/* ==========================================================================
+   7. AÇÕES DOS CARDS
+========================================================================== */
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  margin-top: 10px;
+}
+
+.btn-move {
+  padding: 4px 8px;
+
+  border: 1px solid #dfe1e6;
+  border-radius: 4px;
+
+  background-color: #f4f5f7;
+  color: #42526e;
+
+  font-size: 0.75rem;
+
+  cursor: pointer;
+
+  transition: background-color 0.2s ease,
+              color 0.2s ease,
+              border-color 0.2s ease;
+}
+
+.btn-move:hover {
+  background-color: #e4f0f6;
+  color: #0079bf;
+  border-color: #0079bf;
+}
+
+
+/* ==========================================================================
+   8. MODAL DE CRIAÇÃO DE TAREFAS
+========================================================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 16px;
+
+  background-color: rgba(9, 30, 66, 0.55);
+
+  z-index: 9999;
+}
+
+.modal {
+  width: 100%;
+  max-width: 420px;
+
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+
+  padding: 20px;
+
+  background-color: #ffffff;
+  border-radius: 10px;
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+
+  animation: modalEntrada 0.2s ease;
+}
+
+@keyframes modalEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 16px;
+}
+
+.modal-header h3 {
+  margin: 0;
+
+  font-size: 1.15rem;
+  color: #172b4d;
+}
+
+.btn-close-modal {
+  background: none;
+  border: none;
+
+  color: #6b778c;
+  font-size: 1.5rem;
+
+  cursor: pointer;
+}
+
+.btn-close-modal:hover {
+  color: #de350b;
+}
+
+
+/* ==========================================================================
+   9. FORMULÁRIO DO MODAL
+========================================================================== */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #42526e;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+
+  padding: 9px 12px;
+
+  border: 2px solid #dfe1e6;
+  border-radius: 6px;
+
+  background-color: #ffffff;
+  color: #172b4d;
+
+  font-family: inherit;
+  font-size: 0.92rem;
+
+  outline: none;
+
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: #0079bf;
+  box-shadow: 0 0 0 2px rgba(0, 121, 191, 0.12);
+}
+
+.form-group textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+
+/* ==========================================================================
+   10. BOTÕES DO MODAL
+========================================================================== */
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin-top: 18px;
+}
+
+.btn-cancel,
+.btn-submit {
+  padding: 8px 16px;
+
+  border: none;
+  border-radius: 6px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: background-color 0.2s ease,
+              opacity 0.2s ease;
+}
+
+.btn-cancel {
+  background-color: #ebecf0;
+  color: #42526e;
+}
+
+.btn-cancel:hover {
+  background-color: #dfe1e6;
+}
+
+.btn-submit {
+  background-color: #0079bf;
+  color: #ffffff;
+}
+
+.btn-submit:hover {
+  background-color: #026aa7;
+}
+
+.btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* ==========================================================================
+   11. RESPONSIVIDADE - TABLETS E CELULARES
+========================================================================== */
+
+@media (max-width: 950px) {
+
+  .main-board {
+    padding: 24px 16px;
+  }
+
+  .board-columns {
+    justify-content: flex-start;
+
+    width: max-content;
+    max-width: none;
+
+    min-height: calc(100vh - 160px);
+  }
+
+  .column {
+    flex: 0 0 300px;
+
+    width: 300px;
+    min-width: 300px;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .header {
+    padding: 12px 16px;
+  }
+
+  .header-brand h1 {
+    font-size: 1.1rem;
+  }
+
+  .btn-add-main {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+
+  .main-board {
+    padding: 20px 12px;
+  }
+
+  .column {
+    flex-basis: 280px;
+    width: 280px;
+    min-width: 280px;
+  }
+
+  .modal {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+
+  .header {
+    padding: 10px;
+  }
+
+  .header-brand {
+    gap: 6px;
+  }
+
+  .header-brand h1 {
+    font-size: 1rem;
+  }
+
+  .btn-add-main {
+    gap: 4px;
+    padding: 7px 8px;
+    font-size: 0.8rem;
+  }
+}

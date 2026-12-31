@@ -1,0 +1,227 @@
+<!-- ==================== HEADER (CABEÇALHO) ==================== -->
+<header class="header">
+  <div class="header-brand">
+    <span class="brand-icon">📋</span>
+    <h1>TaskBoard</h1>
+  </div>
+
+  <!-- Botão principal '+' para criar novas tarefas-->
+  <button class="btn-add-main" title="Criar nova tarefa" (click)="abrirModal('PENDENTE')">
+    <span class="plus-icon">+</span>Nova Tarefa
+  </button>
+</header>
+
+<!-- ==================== MAIN (CONTEÚDO PRINCIPAL / QUADRO) ==================== -->
+<main class="main-board">
+  @if (carregandoTarefas) {
+    <p class="loading-message">Carregando tarefas...</p>
+  }
+
+  @if (erroCarregamento) {
+    <p class="error-message">{{ erroCarregamento }}</p>
+  }
+
+  <div class="board-columns">
+
+    <!-- Coluna 1: Pendente -->
+    <section class="column" data-status="PENDENTE">
+      <div class="column-header">
+        <div class="column-title">
+          <span class="status-dot dot-pendente"></span>
+          <h2>PENDENTE</h2>
+          <span class="card-count">{{ tarefasPendentes.length }}</span>
+        </div>
+        <button class="btn-add-column" title="Adicionar em PENDENTE" (click)="abrirModal('PENDENTE')">+</button>
+      </div>
+
+      <!-- MOSTRANDO A LISTA DE TAREFAS PENDENTES -->
+      <div class="card-list" id="list-PENDENTE">
+        @for (tarefa of tarefasPendentes; track tarefa.id){
+
+        <div class="task-card">
+
+          <div class="card-top">
+            <h3 class="card-title">
+              {{ tarefa.tarefa }}
+            </h3>
+          </div>
+
+          <p class="card-desc">
+            {{ tarefa.descricao }}
+          </p>
+
+          @if(tarefa.dtInicio){
+          <small>Inicio: {{ tarefa.dtInicio }}</small>
+          }
+
+          @if(tarefa.dtFim){
+          <small>Prazo: {{ tarefa.dtFim }}</small>
+          }
+
+          <small>Criado: {{ tarefa.dtCriacao}}</small>
+
+
+        </div>
+        }@empty {
+          <p class="empty-message">Nenhuma tarefa pendente.</p>
+        }
+
+
+      </div>
+    </section>
+
+    <!-- Coluna 2: Em Andamento -->
+    <section class="column" data-status="EM_ANDAMENTO">
+      <div class="column-header">
+        <div class="column-title">
+          <span class="status-dot dot-andamento"></span>
+          <h2>EM ANDAMENTO</h2>
+          <span class="card-count">{{ tarefasEmAndamento.length }}</span>
+        </div>
+        <button class="btn-add-column" title="Adicionar em EM_ANDAMENTO" (click)="abrirModal('EM_ANDAMENTO')">+</button>
+      </div>
+
+      <!-- MOSTRANDO A LISTA DE TAREFAS EM_ANDAMENTO -->
+      <div class="card-list" id="list-EM_ANDAMENTO">
+        @for (tarefa of tarefasEmAndamento; track tarefa.id){
+
+        <div class="task-card">
+
+          <div class="card-top">
+            <h3 class="card-title">
+              {{ tarefa.tarefa }}
+            </h3>
+          </div>
+
+          <p class="card-desc">
+            {{ tarefa.descricao }}
+          </p>
+
+          @if(tarefa.dtInicio){
+          <small>Inicio: {{ tarefa.dtInicio }}</small>
+          }
+
+          @if(tarefa.dtFim){
+          <small>Prazo: {{ tarefa.dtFim }}</small>
+          }
+
+          <small>Criado: {{ tarefa.dtCriacao}}</small>
+        </div>
+        }@empty {
+        <p class="empty-message">Nenhuma tarefa em andamento.</p>
+        }
+
+      </div>
+    </section>
+
+    <!-- Coluna 3: Concluido -->
+    <section class="column" data-status="CONCLUIDA">
+      <div class="column-header">
+        <div class="column-title">
+          <span class="status-dot dot-concluida"></span>
+          <h2>CONCLUIDA</h2>
+          <span class="card-count">{{ tarefasConcluidas.length }}</span>
+        </div>
+        <button class="btn-add-column" title="Adicionar em CONCLUIDA" (click)="abrirModal('CONCLUIDA')">+</button>
+      </div>
+
+      <!-- MOSTRANDO A LISTA DE TAREFAS EM_ANDAMENTO -->
+      <div class="card-list" id="list-CONCLUIDA">
+        @for (tarefa of tarefasConcluidas; track tarefa.id){
+        <div class="task-card">
+
+          <div class="card-top">
+            <h3 class="card-title">
+              {{ tarefa.tarefa }}
+            </h3>
+          </div>
+
+          <p class="card-desc">
+            {{ tarefa.descricao }}
+          </p>
+
+          @if(tarefa.dtInicio){
+          <small>Inicio: {{ tarefa.dtInicio }}</small>
+          }
+
+          @if(tarefa.dtFim){
+          <small>Prazo: {{ tarefa.dtFim }}</small>
+          }
+
+          <small>Criado: {{ tarefa.dtCriacao}}</small>
+        </div>
+        }@empty {
+        <p class="empty-message">Nenhuma tarefa concluída.</p>
+        }
+
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal para criar novo card de tarefa -->
+  @if(modalAberto){
+  <div class="modal-overlay">
+
+    <div class="modal">
+
+      <div class="modal-header">
+        <h3>Criar Nova Tarefa</h3>
+
+        <button type="button" class="btn-close-modal" (click)="fecharModal()">
+          &times;
+        </button>
+      </div>
+
+      <form #taskForm="ngForm" (ngSubmit)="criarTarefa()">
+
+        <div class="form-group">
+          <label for="tarefa">Título da tarefa *</label>
+
+          <input type="text" id="tarefa" name="tarefa" [(ngModel)]="novaTarefa.tarefa" required maxlength="50"
+            placeholder="Ex: Estudar HTML e CSS" />
+        </div>
+
+        <div class="form-group">
+          <label for="descricao">Descrição *</label>
+
+          <textarea id="descricao" name="descricao" [(ngModel)]="novaTarefa.descricao" required rows="3"
+            placeholder="Detalhes da tarefa..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="dtInicio">Data de Início</label>
+
+          <input type="date" id="dtInicio" name="dtInicio" [(ngModel)]="novaTarefa.dtInicio" />
+        </div>
+
+        <div class="form-group">
+          <label for="dtFim">Data de Fim</label>
+
+          <input type="date" id="dtFim" name="dtFim" [(ngModel)]="novaTarefa.dtFim" />
+        </div>
+
+        <div class="modal-actions">
+
+          <button type="button" class="btn-cancel" (click)="fecharModal()">
+            Cancelar
+          </button>
+
+          <button type="submit" class="btn-submit" [disabled]="taskForm.invalid || carregando">
+            {{ carregando ? 'Salvando...' : 'Criar Tarefa' }}
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+  }
+
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="home-footer">
+  <app-footer></app-footer>
+</footer>
