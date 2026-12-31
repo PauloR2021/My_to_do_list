@@ -11,6 +11,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
+
 @Service
 public class TarefaService {
 
@@ -34,7 +36,7 @@ public class TarefaService {
 
         novaTarefa.setTarefa(request.tarefa().trim());
         novaTarefa.setDescricao(request.descricao().trim());
-        novaTarefa.setStatus(EnumStatus.PENDENTE);
+        novaTarefa.setStatus(request.status());
         novaTarefa.setDtInicio(request.dtInicio());
         novaTarefa.setDtFim(request.dtFim());
 
@@ -43,6 +45,13 @@ public class TarefaService {
         return toResponse(salvarTarefa);
     }
 
+    public List<TarefaResponse> listarTodasTarefas()
+    {
+        return tarefaRepository.findAll()
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
 
 
     private TarefaResponse toResponse(TarefaEntity entity){
