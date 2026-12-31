@@ -4,6 +4,7 @@ import com.paulo.my_to_do.dto.tarefa.TarefaRequest;
 import com.paulo.my_to_do.dto.tarefa.TarefaResponse;
 import com.paulo.my_to_do.entity.TarefaEntity;
 import com.paulo.my_to_do.enums.EnumStatus;
+import com.paulo.my_to_do.execption.DataException;
 import com.paulo.my_to_do.repository.TarefaRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -25,10 +26,7 @@ public class TarefaService {
         // Validar datas
         if (request.dtInicio() != null && request.dtFim() != null) {
             if (request.dtFim().isBefore(request.dtInicio())) {
-                throw new ResponseStatusException(
-                        HttpStatus.BAD_REQUEST,
-                        "A data de término não pode ser anterior à data de início"
-                );
+                throw new DataException("A data de término não pode ser anterior à data de início");
             }
         }
 
